@@ -1,0 +1,13 @@
+{
+	"name": "platon-net/openapi-php-simple",
+	"description": "Lightweight PHP client for OpenAPI and REST APIs.",
+	"type": "library",
+	"license": "MIT",
+	"require": {
+		"php": "^8.0",
+		"ext-curl": "*"
+	},
+	"autoload": {
+		"classmap": ["src/API.php"]
+	}
+}
