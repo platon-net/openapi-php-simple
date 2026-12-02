@@ -9,6 +9,20 @@ handling for transport, JSON, and HTTP errors.
 
 ## Installation
 
+Install the package with Composer:
+
+```sh
+composer require platon-net/openapi-php-simple
+```
+
+Load the Composer autoloader before creating an API client:
+
+```php
+require_once __DIR__.'/vendor/autoload.php';
+```
+
+### Manual installation
+
 Clone the repository or copy `src/API.php` into your project:
 
 ```sh
@@ -21,7 +35,7 @@ Include the client where you need it:
 require_once __DIR__.'/src/API.php';
 ```
 
-The examples use the public OpenAPI server:
+The examples below assume the client is loaded using either method. They use the public OpenAPI server:
 
 ```php
 $api = new API('https://setup.platon.sk/api');
@@ -32,8 +46,6 @@ $api = new API('https://setup.platon.sk/api');
 ### GET request
 
 ```php
-require_once __DIR__.'/src/API.php';
-
 $api = new API('https://setup.platon.sk/api');
 $response = $api->get('/system/hello');
 
@@ -46,8 +58,6 @@ Pass query parameters as the second argument. Parameters with `null` or empty
 string values are skipped before the URL is built.
 
 ```php
-require_once __DIR__.'/src/API.php';
-
 $api = new API('https://setup.platon.sk/api');
 $response = $api->get('/vehicle/events', array(
 	'since' => '2026-01-01 00:00:00',
@@ -61,8 +71,6 @@ print_r($response);
 ### POST request
 
 ```php
-require_once __DIR__.'/src/API.php';
-
 $api = new API('https://setup.platon.sk/api');
 $response = $api->post('/oauth/requests', array(
 	'app_name' => 'My application',
@@ -77,8 +85,6 @@ print_r($response);
 ### PATCH request
 
 ```php
-require_once __DIR__.'/src/API.php';
-
 $api = new API('https://setup.platon.sk/api', 'YOUR_API_TOKEN');
 $response = $api->patch('/example/resource/123', array(
 	'name' => 'Updated name',
@@ -90,8 +96,6 @@ print_r($response);
 ### DELETE request
 
 ```php
-require_once __DIR__.'/src/API.php';
-
 $api = new API('https://setup.platon.sk/api', 'YOUR_API_TOKEN');
 $response = $api->delete('/example/resource/123');
 
@@ -104,8 +108,6 @@ Pass an access token as the second constructor argument. The client sends it as
 an `Authorization: Bearer ...` header.
 
 ```php
-require_once __DIR__.'/src/API.php';
-
 $api = new API('https://setup.platon.sk/api', 'YOUR_API_TOKEN');
 $response = $api->get('/vehicle/events');
 
